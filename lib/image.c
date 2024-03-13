@@ -64,9 +64,43 @@ uint8_t *get_pxl_data(Bitmap *bmp) { return bmp->pxl_data; }
 uint8_t *get_original_pxl_data(Bitmap *bmp) { return bmp->pxl_data_cpy; }
 
 void remove_color_channel(Color color, Bitmap *bmp) {
-    // Copy code from Image Lab here
+    for (int i = 0; i < bmp->pxl_data_size; i++) {
+        if (color == BLUE_CHANNEL) // blue
+        {
+            // printf("went blue\n i = %d\n", i);
+            bmp->pxl_data[i] = 0;
+            i = i + 2;
+        }
+        if (color == GREEN_CHANNEL) // green
+        {
+            // printf("went green\n i = %d\n pxl_data%d = %d\n", i, i, bmp->pxl_data[i + 1]);
+            bmp->pxl_data[i + 1] = 0;
+            // printf("after change pxl_data%d = %d\n", i, bmp->pxl_data[i + 1]);
+            i = i + 2;
+        }
+        if (color == RED_CHANNEL) // red
+        {
+            bmp->pxl_data[i + 2] = 0;
+            i = i + 2;
+        }
+    }
 }
 
 void or_filter(Bitmap *bmp) {
-    // Copy code from Image Lab here
+    for (int i = 0; i < bmp->pxl_data_size; i++) {
+        if (i > (bmp->img_width * 3) &&
+            (i < bmp->pxl_data_size - (bmp->img_width * 3))) // middle sections
+        {
+            bmp->pxl_data[i] = bmp->pxl_data_cpy[i] | bmp->pxl_data_cpy[i - (bmp->img_width * 3)] |
+                               bmp->pxl_data_cpy[i + (bmp->img_width * 3)];
+        }
+        if (i < (bmp->img_width * 3)) // bottom row
+        {
+            bmp->pxl_data[i] = bmp->pxl_data_cpy[i] | bmp->pxl_data_cpy[i + (bmp->img_width * 3)];
+        }
+        if (i > bmp->pxl_data_size - (bmp->img_width * 3)) // top row
+        {
+            bmp->pxl_data[i] = bmp->pxl_data_cpy[i] | bmp->pxl_data_cpy[i - (bmp->img_width * 3)];
+        }
+    }
 }

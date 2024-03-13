@@ -31,7 +31,9 @@ void camera_capture_data(uint8_t *buf, size_t bufsize) {
 }
 
 void camera_save_to_file(uint8_t *buf, size_t bufsize, char *filename) {
-    /*
-    YOUR CODE HERE
-    */
+    FILE *fp;
+    fp = fopen(filename, "w");
+    fwrite(buf, 1, bufsize, fp);
+
+    fclose(fp);
 }
